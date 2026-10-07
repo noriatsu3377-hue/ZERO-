@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="零 -ZERO- MEMBERS | 身体を学び、現場で確かな結果を出すための本質的な会員制コミュニティ。月額2,980円で症例相談、勉強会、アーカイブ見放題。">
+    <meta name="description" content="零 -ZERO- MEMBERS | 身体を学び、現場で確かな結果を出すための本質的な会員制コミュニティ。会員限定講義107本(評価シート・症例・レッドフラッグつき)、毎月のZoom勉強会、症例相談。月額4,980円。">
     <title>零 -ZERO- MEMBERS | 身体の本質を学び 結果を出せる人へ</title>
     
     <!-- Link Stylesheet -->
@@ -103,8 +103,119 @@
             border-bottom: 1px solid #111;
         }
 
+        /* Free vs Members comparison */
+        .compare-table {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+        .compare-table th,
+        .compare-table td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #1a1a1a;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .compare-table th {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            color: var(--text-sub);
+        }
+        .compare-table th.is-members,
+        .compare-table td.is-members {
+            color: var(--gold-primary);
+            background: rgba(197, 168, 128, 0.05);
+        }
+        .compare-table td:first-child {
+            text-align: left;
+            color: var(--text-main);
+        }
+        .compare-table .muted {
+            color: #555;
+        }
+        .compare-note {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        /* Lecture contents */
+        .contents-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .contents-item {
+            background: var(--bg-card);
+            border: 1px solid #1a1a1a;
+            padding: 1.5rem 2rem;
+        }
+        .contents-cat {
+            font-family: var(--font-serif);
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+        .contents-titles {
+            color: var(--text-sub);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Instructor */
+        .instructor-box {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .instructor-photo {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid #1a1a1a;
+        }
+        .instructor-name {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+        .instructor-role {
+            color: var(--gold-primary);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+        .instructor-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.2rem 0;
+            color: var(--text-sub);
+            line-height: 2;
+        }
+        .instructor-message {
+            line-height: 2;
+        }
+
         /* Responsive fixes for subpage */
         @media (max-width: 768px) {
+            .compare-table {
+                font-size: 0.85rem;
+            }
+            .compare-table th,
+            .compare-table td {
+                padding: 0.8rem 0.4rem;
+            }
+            .instructor-box {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contents-item {
+                padding: 1.2rem 1.2rem;
+            }
             .flow-container {
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
@@ -152,8 +263,9 @@
                     知識を集める人ではなく、現場で「結果を出せる人」になる。<br>
                     身体の本質を理解し、仲間と共に学び続けるための特別な場所。
                 </p>
-                
-
+                <p style="font-size: 0.95rem; color: var(--gold-primary); margin: 0 auto 2.5rem auto; line-height: 1.8;">
+                    会員限定講義 107本(2026年9月時点)/毎月のZoom勉強会/症例相談
+                </p>
 
                 <div class="members-price-box" style="margin-bottom: 2.5rem;">
                     <span class="members-price-label">月額</span>
@@ -200,9 +312,45 @@
     </section>
 
     <!-- ==========================================================================
-         BENEFITS DETAILS SECTION
+         FREE BLOG vs MEMBERS
          ========================================================================== -->
     <section class="section-dark" style="border-bottom: 1px solid #111;">
+        <div class="container">
+            <div class="community-header reveal">
+                <div class="community-section-label">DIFFERENCE</div>
+                <h2>無料ブログとMEMBERSの違い</h2>
+                <p class="community-sub-title">無料ブログでは身体の「なぜ」を知ることができます。<br>MEMBERSでは、目の前のクライアントに「どう評価して、どう判断するか」まで学べます。</p>
+            </div>
+
+            <div class="reveal" style="overflow-x: auto;">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>無料ブログ</th>
+                            <th class="is-members">MEMBERS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>身体の解説</td><td>○</td><td class="is-members">○ <span class="compare-note">より深く</span></td></tr>
+                        <tr><td>評価・再評価シート</td><td class="muted">―</td><td class="is-members">○ <span class="compare-note">印刷して使える</span></td></tr>
+                        <tr><td>教育用の架空症例</td><td class="muted">―</td><td class="is-members">○ <span class="compare-note">各講義に2例</span></td></tr>
+                        <tr><td>レッドフラッグ</td><td class="muted">―</td><td class="is-members">○ <span class="compare-note">中止・紹介の基準</span></td></tr>
+                        <tr><td>根拠の強さの表示</td><td class="muted">―</td><td class="is-members">○ <span class="compare-note">根拠バッジ</span></td></tr>
+                        <tr><td>理解確認問題</td><td class="muted">―</td><td class="is-members">○ <span class="compare-note">解答と理由つき</span></td></tr>
+                        <tr><td>学習ロードマップ</td><td class="muted">―</td><td class="is-members">○ <span class="compare-note">8ステップ・読了チェック</span></td></tr>
+                        <tr><td>Zoom勉強会</td><td class="muted">―</td><td class="is-members">○ <span class="compare-note">毎月・アーカイブあり</span></td></tr>
+                        <tr><td>講師への症例相談</td><td class="muted">―</td><td class="is-members">○</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         BENEFITS DETAILS SECTION
+         ========================================================================== -->
+    <section class="section-deep" style="border-bottom: 1px solid #111;">
         <div class="container">
             <div class="community-header reveal">
                 <div class="community-section-label">BENEFITS</div>
@@ -214,36 +362,36 @@
                 <!-- Benefit 1 -->
                 <div class="member-benefit-card reveal">
                     <span class="member-benefit-num">01</span>
-                    <h4 class="member-benefit-title">月1回 症例相談＆オンライン勉強会</h4>
+                    <h4 class="member-benefit-title">毎月のZoom勉強会と症例相談</h4>
                     <p class="member-benefit-desc">
-                        毎月Zoomにてオンライン勉強会を開催。実際の現場で遭遇した症例をもとに、どのような評価を行い、どのようなアプローチが最適かを原口が直接解説。あなたの臨床・指導の疑問もその場で相談可能です。
+                        毎月最終日曜21:00〜23:00にZoomで勉強会を開催。テーマは会員の投票で決めます。実際の現場で遭遇した症例をもとに、どのような評価を行い、どのようなアプローチを選ぶかを原口が直接解説します。参加できなかった回も、会員ブログのアーカイブ欄からいつでも見返せます。
                     </p>
                 </div>
-                
+
                 <!-- Benefit 2 -->
                 <div class="member-benefit-card reveal reveal-delay-1">
                     <span class="member-benefit-num">02</span>
-                    <h4 class="member-benefit-title">会員限定プレミアムコンテンツ</h4>
+                    <h4 class="member-benefit-title">現場で使える会員限定講義(107本・毎月追加)</h4>
                     <p class="member-benefit-desc">
-                        解剖学、生理学、神経学、東洋医学、評価法、運動指導、コンディショニングなど、現場で即座に役立つ専門的な解説記事をメンバーページにて随時更新していきます。
+                        解剖学・評価・部位別・外傷後・発育発達・東洋医学・安全管理まで。すべての講義に、印刷して使える評価・再評価シート、教育用の架空症例2例、レッドフラッグ(中止・紹介の基準)、根拠の強さがわかるバッジがついています。2026年9月以降の講義には、解答と理由つきの理解確認問題もあります。
                     </p>
                 </div>
-                
+
                 <!-- Benefit 3 -->
                 <div class="member-benefit-card reveal">
                     <span class="member-benefit-num">03</span>
-                    <h4 class="member-benefit-title">過去講義のアーカイブ見放題</h4>
+                    <h4 class="member-benefit-title">迷わず学べる学習ロードマップ</h4>
                     <p class="member-benefit-desc">
-                        仕事や私生活の都合で勉強会にリアルタイム参加できない場合も安心です。すべての講義や勉強会は録画され、メンバー専用ポータルからいつでも、何度でも見返して学習することができます。
+                        全講義を「土台 → 安全と評価 → 部位別 → 応用」の8ステップに整理しています。どこから読めばいいか迷わず、読了チェックで自分の進み具合もわかります。
                     </p>
                 </div>
-                
+
                 <!-- Benefit 4 -->
                 <div class="member-benefit-card reveal reveal-delay-1">
                     <span class="member-benefit-num">04</span>
-                    <h4 class="member-benefit-title">いつでも相談できる質問・相談窓口</h4>
+                    <h4 class="member-benefit-title">講師に直接届く質問・症例相談</h4>
                     <p class="member-benefit-desc">
-                        日々の施術や指導の中で生じた疑問、クライアントへの対応に迷った際、会員限定のクローズドなコミュニティ（Slack等）の相談窓口からいつでも直接相談や質問ができます。
+                        会員限定のLINEオープンチャットと、会員ブログの質問・症例相談フォームから、臨床での疑問や「改善しないケース」の評価の立て方を講師に直接相談できます。
                     </p>
                 </div>
                 
@@ -262,6 +410,79 @@
                     <h4 class="member-benefit-title">少人数制イベント・合宿の最優先案内</h4>
                     <p class="member-benefit-desc">
                         少人数に限定して行われるクローズドな実技研修や合宿、また特別ゲストを招いたイベント等に、一般募集の前にメンバー先行枠として最優先でご案内いたします。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         LECTURE CONTENTS
+         ========================================================================== -->
+    <section class="section-dark" style="border-bottom: 1px solid #111;">
+        <div class="container">
+            <div class="community-header reveal">
+                <div class="community-section-label">CONTENTS</div>
+                <h2>会員限定講義の一部</h2>
+                <p class="community-sub-title">全107講義(2026年9月時点)から抜粋</p>
+            </div>
+
+            <div class="contents-list reveal">
+                <div class="contents-item">
+                    <div class="contents-cat">部位別・鑑別</div>
+                    <div class="contents-titles">腰痛/変形性膝関節症/胸郭出口症候群と腕のしびれ/半月板と「膝が引っかかる」/足底部痛 ほか</div>
+                </div>
+                <div class="contents-item">
+                    <div class="contents-cat">外傷後</div>
+                    <div class="contents-titles">肩の外傷後/アキレス腱/むち打ち/前十字靭帯損傷後/ハムストリング損傷</div>
+                </div>
+                <div class="contents-item">
+                    <div class="contents-cat">評価と医療連携シリーズ</div>
+                    <div class="contents-titles">頸部痛/肩/膝前面痛/股関節・鼠径部痛/腱症と負荷管理/頭痛の鑑別/高齢者の運動支援/妊娠期・産後 ほか</div>
+                </div>
+                <div class="contents-item">
+                    <div class="contents-cat">発育発達・骨</div>
+                    <div class="contents-titles">原始反射/運動発達の順序/成長期のスポーツ障害/思春期の脊柱側弯症/骨粗鬆症と椎体骨折/疲労骨折</div>
+                </div>
+                <div class="contents-item">
+                    <div class="contents-cat">東洋医学</div>
+                    <div class="contents-titles">経絡・経筋/六淫/舌診・脈診/虚実と補瀉/衛気営血と三焦/臓象(五臓六腑) ほか</div>
+                </div>
+                <div class="contents-item">
+                    <div class="contents-cat">安全・境界・集団別</div>
+                    <div class="contents-titles">更年期/めまい/息切れ/慢性疼痛と中枢性感作/脳卒中後/パーキンソン病</div>
+                </div>
+                <div class="contents-item">
+                    <div class="contents-cat">臨床技術の検証</div>
+                    <div class="contents-titles">施術の有害事象/アイシングと物理療法/インソールとテーピング/ストレッチの科学/徒手療法はなぜ効くのか</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         INSTRUCTOR
+         ========================================================================== -->
+    <section class="section-deep" style="border-bottom: 1px solid #111;">
+        <div class="container">
+            <div class="community-header reveal">
+                <div class="community-section-label">INSTRUCTOR</div>
+                <h2>講師紹介</h2>
+            </div>
+
+            <div class="instructor-box reveal">
+                <img src="./founder.jpg" alt="原口 慶篤" class="instructor-photo">
+                <div>
+                    <div class="instructor-name">原口 慶篤</div>
+                    <div class="instructor-role">零 -ZERO- 主宰/パーソナルトレーナー・整体</div>
+                    <ul class="instructor-list">
+                        <li>トレーナー歴12年</li>
+                        <li>人体解剖実習 5回</li>
+                        <li>赤十字救急法救急員</li>
+                        <li>オステオパシー修了</li>
+                    </ul>
+                    <p class="instructor-message">
+                        「どの手技を使うか」より先に、「なぜそこに触れるのか」を説明できる人を増やしたい。そのために、評価と判断の考え方を、現場で使える形でお届けしています。
                     </p>
                 </div>
             </div>
@@ -303,7 +524,7 @@
                     <span class="flow-step-num">03</span>
                     <h3 class="flow-step-title">コミュニティへ参加</h3>
                     <p class="flow-step-desc">
-                        決済完了確認後、会員限定コミュニティ（Slack等）への招待URLをお送りします。すぐにすべてのコンテンツや勉強会アーカイブをご利用いただけます。
+                        決済完了確認後、会員限定のLINEオープンチャットへの招待と、会員ブログの合言葉をお送りします。すぐにすべての講義や勉強会アーカイブをご利用いただけます。
                     </p>
                 </div>
             </div>
@@ -362,7 +583,7 @@
                         <span>最低継続期間はありますか？解約はすぐにできますか？</span>
                     </div>
                     <div class="faq-answer">
-                        契約期間の縛りは一切ございません。解約を希望される場合は、会員マイページよりいつでもオンラインで解約申請を行うことができ、翌月からの決済を停止することができます。
+                        契約期間の縛りは一切ございません。退会を希望される場合は、会員ブログのサポートページにある退会フォームから、いつでも申請いただけます。
                     </div>
                 </div>
 
@@ -373,7 +594,7 @@
                         <span>勉強会はリアルタイムで参加できないと意味がありませんか？</span>
                     </div>
                     <div class="faq-answer">
-                        いいえ、すべての勉強会や相談会は高画質なアーカイブ動画として数日以内にメンバー専用ポータルにアップロードされます。チャットでの質問もいつでも受け付けているため、後からアーカイブで学習し、気になった点をチャットで相談する形で問題なく学んでいただけます。
+                        いいえ、勉強会は録画して、会員ブログのアーカイブ欄に掲載します。質問はLINEオープンチャットや質問・症例相談フォームからいつでも送れるため、後からアーカイブで学び、気になった点を相談する形でも問題なく学んでいただけます。
                     </div>
                 </div>
             </div>
